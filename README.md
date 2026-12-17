@@ -6,6 +6,10 @@ It's for people who already know programming and want to understand the *logic* 
 
 Works with Claude Code, Antigravity and Grok Build, on Linux, macOS and Windows.
 
+## Watch the intro
+
+[Watch the 45-second intro on YouTube](https://youtu.be/GCc3upcIm6M)
+
 ## What it does
 
 1. **Brainstorms first.** It asks you questions, one at a time, before any code is written.
@@ -65,6 +69,11 @@ Tell your agent:
 
 - `coding-mentor/` is the skill itself (`SKILL.md`, templates, install guide)
 - `docs/superpowers/` holds the design spec and build plan
+
+## Links
+
+- Intro video: https://youtu.be/GCc3upcIm6M
+- My site: https://site.swiftwf.com/
 
 ## License
 
