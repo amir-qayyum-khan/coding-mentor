@@ -1,46 +1,79 @@
 # coding-mentor
 
-A skill for coding agents that builds code **with you**, like a patient teacher, and writes study notes as it goes.
+Most coding agents hand you a finished project. coding-mentor builds it with you, one small step at a time, and explains why each step exists.
 
-It's for people who already know programming and want to understand the *logic* behind what gets built, not just receive a finished project.
+It's for people who already know how to program and want to understand the logic behind what gets built. While you work, it writes study notes you can read later in Obsidian.
 
-Works with Claude Code, Antigravity and Grok Build, on Linux, macOS and Windows.
+It runs in Claude Code, Antigravity and Grok Build, on Linux, macOS and Windows.
 
 ## Watch the intro
 
-[Watch the 45-second intro on YouTube](https://youtu.be/GCc3upcIm6M)
+[A 45-second intro on YouTube](https://youtu.be/GCc3upcIm6M)
 
-## What it does
+## How a session goes
 
-1. **Brainstorms first.** It asks you questions, one at a time, before any code is written.
-2. **Splits the work into small tasks.** Each one is a single idea you can remember.
-3. **Builds one task at a time.** For each task it:
-   - states the goal in one line
-   - explains the logic, with a diagram when it helps
-   - asks "what would you do here?"
-   - explains every command and why it runs it
-   - writes the code with docstrings and comments
-   - writes a study note, then waits for you to say "next"
-4. **Keeps notes out of your repo.** Notes live in a `.mentor/` folder that is hidden from git locally, so only your code gets committed.
+1. **You talk first.** It asks questions, one at a time, until you both agree what you're building.
+2. **It cuts the work into small tasks.** Each one covers a single idea you can hold in your head.
+3. **Then it works through the tasks.** For each one, it:
+   - says the goal in a line
+   - explains the logic, with a diagram when that helps
+   - asks what you would do
+   - tells you each command and why it's running it
+   - writes the code, with docstrings and comments
+   - writes a note, then waits until you say "next"
 
-## Study notes (Obsidian)
+## Commands
 
-The notes are a normal Obsidian vault. Open `.mentor/` as a vault and you get:
+There are no slash commands to learn. It's a single skill, and you start it in plain words.
 
-- a `README` map of every task, linked with `[[wikilinks]]`
-- one note per task: Goal, Logic, Commands, Code, Try it, Recap, Nav
-- Mermaid diagrams and flow charts
-- your brainstorm and decisions
+To start, say something like "Use coding-mentor to build a URL shortener with me."
 
-## Options (all off by default)
+While it's running, you can say:
 
-At the start you get a short checklist. You can change any of these later by just asking.
-
-| Option | What it does |
+| Say | What happens |
 |---|---|
-| Unit tests | Writes a test first for each task |
-| Playwright tests | Adds browser tests for tasks that touch the UI |
-| Push notes | Copies the notes somewhere you choose, so you can share them |
+| `next` | Moves on to the following task |
+| `enable unit tests` / `disable unit tests` | Turns test-first work on or off |
+| `enable playwright` / `disable playwright` | Turns browser tests on or off |
+| `enable push notes` | Lets it copy your notes somewhere you can share them |
+| `skip` | Skips a step and records that in the note |
+| `split this task` | Breaks the current task into smaller ones |
+
+Unit tests, Playwright tests and note sharing are all off until you turn them on. It asks once at the start.
+
+## Using it with git
+
+Your notes live in a `.mentor/` folder inside the project, but git never sees it. The skill adds the folder to `.git/info/exclude`, which stays on your machine. It doesn't touch your `.gitignore`, and your project README never mentions the notes.
+
+A typical run on a new project:
+
+```bash
+mkdir url-shortener && cd url-shortener
+git init
+# start your agent here and say:
+# "Use coding-mentor to build a URL shortener with me."
+```
+
+After a few tasks, `git status` shows only your code:
+
+```bash
+git status --short
+#  ?? shortener.py
+#  ?? test_shortener.py
+```
+
+Commit when a task feels done. The skill only commits if you ask, and the message is a short one like `Add slug generator`. Your history looks like you wrote it, because you did.
+
+Want the notes somewhere public, say on a blog? Turn on `enable push notes`. It copies a cleaned version to a folder you pick. It never publishes `.mentor/` itself.
+
+## The notes
+
+Open `.mentor/` as a vault in Obsidian. Inside you'll find:
+
+- a `README` that maps every task with `[[wikilinks]]`
+- one note per task, with sections for Goal, Logic, Commands, Code, Try it, Recap and Nav
+- Mermaid diagrams and flow charts
+- your brainstorm and the decisions you made
 
 ## Install
 
@@ -50,25 +83,19 @@ Copy the `coding-mentor/` folder into your tool's skills folder, then start a ne
 |---|---|
 | Claude Code | `~/.claude/skills/` |
 | Antigravity | `~/.agents/skills/` |
-| Grok Build | `~/.agents/skills/` (not verified, check its docs) |
+| Grok Build | `~/.agents/skills/` (I haven't verified this one, so check its docs) |
 
 ```bash
 git clone https://github.com/amir-qayyum-khan/coding-mentor.git
 cp -r coding-mentor/coding-mentor ~/.claude/skills/
 ```
 
-On Windows PowerShell, use `Copy-Item -Recurse` and `$env:USERPROFILE`. Full steps are in [INSTALL.md](coding-mentor/INSTALL.md).
-
-## Use it
-
-Tell your agent:
-
-> Use coding-mentor to build a URL shortener with me.
+On Windows, use `Copy-Item -Recurse` in PowerShell with `$env:USERPROFILE`. [INSTALL.md](coding-mentor/INSTALL.md) has the full steps.
 
 ## What's in this repo
 
-- `coding-mentor/` is the skill itself (`SKILL.md`, templates, install guide)
-- `docs/superpowers/` holds the design spec and build plan
+- `coding-mentor/` is the skill: `SKILL.md`, the note templates and the install guide
+- `docs/superpowers/` has the design spec and build plan
 
 ## Links
 
