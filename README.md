@@ -117,7 +117,9 @@ Copy the `coding-mentor/` folder into your tool's skills folder, then start a ne
 |---|---|
 | Claude Code | `~/.claude/skills/` |
 | Antigravity | `~/.agents/skills/` |
-| Grok Build | `~/.agents/skills/` (I haven't verified this one, so check its docs) |
+| Grok Build | `~/.agents/skills/` |
+
+> **Tip for Grok Build (and similar tools):** Run `coding-mentor` in normal chat/agent mode rather than clicking an auto-run **Build** button on a full-project plan, so the tool pauses at each step instead of executing every task at once.
 
 ```bash
 git clone https://github.com/amir-qayyum-khan/coding-mentor.git

@@ -6,7 +6,7 @@ Copy the whole `coding-mentor/` folder into your tool's skills folder. Start a n
 |---|---|
 | Claude Code | `~/.claude/skills/` (Windows: `%USERPROFILE%\.claude\skills\`) |
 | Antigravity | `~/.agents/skills/` (Windows: `%USERPROFILE%\.agents\skills\`) |
-| Grok Build | `~/.agents/skills/` (assumed, verify in the Grok Build docs) |
+| Grok Build | `~/.agents/skills/` |
 
 ## Linux and macOS
 ```bash
@@ -22,3 +22,5 @@ Copy-Item -Recurse coding-mentor "$env:USERPROFILE\.agents\skills\"
 
 ## Use it
 Ask the agent: "Use coding-mentor to build X with me."
+
+If your tool has an auto-executing **Plan → Build** mode (such as Grok Build), run `coding-mentor` in normal chat/agent mode rather than clicking an auto-run Build button on a full-project plan.
