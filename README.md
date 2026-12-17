@@ -22,6 +22,40 @@ It runs in Claude Code, Antigravity and Grok Build, on Linux, macOS and Windows.
    - writes the code, with docstrings and comments
    - writes a note, then waits until you say "next"
 
+## A sample session
+
+This is roughly how the start of a session reads. It's a short, trimmed example.
+
+> **You:** Use coding-mentor to build a URL shortener with me.
+>
+> **Agent:** Happy to. Quick setup first. Do you want unit tests, Playwright tests, or note sharing? They're all off unless you say yes.
+>
+> **You:** Unit tests on, the rest off.
+>
+> **Agent:** Done. What language do you want to use?
+>
+> **You:** Python.
+>
+> **Agent:** Good. Should links be stored in memory, a file, or a database?
+>
+> **You:** A file is fine.
+>
+> **Agent:** Here's the plan, in five small tasks: 1) make a short code, 2) save a link, 3) look a link up, 4) handle unknown codes, 5) add a command line. Want to change anything?
+>
+> **You:** Looks good.
+>
+> **Agent:** Task 1: make a short code. The goal is to turn any number into a few letters and digits. The idea is base-62, like counting with 62 symbols instead of 10. What would you do to turn the number 125 into letters?
+>
+> **You:** Divide by 62 and keep the remainders?
+>
+> **Agent:** Exactly. I'll write the test first. The command is `pytest test_shortener.py`, and it should fail because the function doesn't exist yet. Running it now.
+>
+> *(it writes the test, watches it fail, writes the function, watches it pass, then saves a note in `.mentor/tasks/01-short-code.md`)*
+>
+> **You:** next
+
+You end up with working code in your repo, and a note for each task in `.mentor/` to read later.
+
 ## Commands
 
 There are no slash commands to learn. It's a single skill, and you start it in plain words.
