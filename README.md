@@ -119,7 +119,7 @@ Copy the `coding-mentor/` folder into your tool's skills folder, then start a ne
 | Antigravity | `~/.agents/skills/` |
 | Grok Build | `~/.agents/skills/` |
 
-> **Tip for Grok Build (and similar tools):** Run `coding-mentor` in normal chat/agent mode rather than clicking an auto-run **Build** button on a full-project plan, so the tool pauses at each step instead of executing every task at once.
+> **Grok Build:** Use **Agent mode** — do **not** use the **Plan** and **Build** buttons. Clicking **Build** tells Grok Build to execute the whole project in one shot instead of pausing and teaching you step by step.
 
 ```bash
 git clone https://github.com/amir-qayyum-khan/coding-mentor.git

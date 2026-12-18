@@ -23,4 +23,4 @@ Copy-Item -Recurse coding-mentor "$env:USERPROFILE\.agents\skills\"
 ## Use it
 Ask the agent: "Use coding-mentor to build X with me."
 
-If your tool has an auto-executing **Plan → Build** mode (such as Grok Build), run `coding-mentor` in normal chat/agent mode rather than clicking an auto-run Build button on a full-project plan.
+**Grok Build:** Use **Agent mode** — do **not** use the **Plan** and **Build** buttons. Clicking **Build** runs the whole project in one shot instead of pausing at each step.
